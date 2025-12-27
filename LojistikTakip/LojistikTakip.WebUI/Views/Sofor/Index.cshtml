@@ -1,0 +1,101 @@
+@model List<LojistikTakip.EntityLayer.Concrete.Sofor>
+
+@{
+    ViewData["Title"] = "Şoför İşlemleri";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Şoförler</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="/Home/Index">Ana Sayfa</a></li>
+                    <li class="breadcrumb-item active">Şoför Listesi</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Kayıtlı Şoför Listesi</h3>
+                        <div class="card-tools">
+                             <a href="/Sofor/SoforEkle" class="btn btn-sm btn-primary">
+                                <i class="fas fa-plus"></i> Yeni Şoför Ekle
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body table-responsive p-0">
+                        <table class="table table-hover text-nowrap">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Adı Soyadı</th>
+                                    <th>Ehliyet</th>
+                                    <th>Zimmetli Araç</th>
+                                    <th>Müsaitlik</th>
+                                    <th style="width: 15%;">İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@item.SoforID</td>
+                                        <td>@item.Ad @item.Soyad</td>
+                                        <td><span class="badge bg-info">@item.EhliyetTipi</span></td>
+                                        
+                                        <td>
+                                            @if (item.Arac != null)
+                                            {
+                                                <div class="d-flex flex-column">
+                                                    <span class="fw-bold">@item.Arac.Plaka</span>
+                                                    <small class="text-muted">@item.Arac.MarkaModel</small>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted fst-italic">- Araç Yok -</span>
+                                            }
+                                        </td>
+                                        
+                                        <td>
+                                            @if (item.MusaitMi)
+                                            {
+                                                <span class="badge bg-success">🟢 Müsait</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger">🔴 Seferde</span>
+                                            }
+                                        </td>
+
+                                        <td>
+                                            <a asp-action="SoforGuncelle" asp-route-id="@item.SoforID" class="btn btn-sm btn-warning">
+                                                <i class="fas fa-pencil-alt"></i> 
+                                            </a>
+
+                                            <a asp-action="SoforSil" asp-route-id="@item.SoforID" class="btn btn-sm btn-danger"
+                                               onclick="return confirm('@item.Ad @item.Soyad isimli şoförü silmek istediğinize emin misiniz?');">
+                                                <i class="fas fa-trash"></i> 
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,109 @@
+@model LojistikTakip.EntityLayer.Concrete.Arac
+
+@{
+    ViewData["Title"] = "Yeni Araç Ekle";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Yeni Araç Ekle</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="/Arac/Index">Araçlar</a></li>
+                    <li class="breadcrumb-item active">Ekle</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                
+                @if (TempData["Hata"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible">
+                        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+                        <h5><i class="icon fas fa-ban"></i> Hata!</h5>
+                        @TempData["Hata"]
+                    </div>
+                }
+
+                <div class="card card-success">
+                    <div class="card-header">
+                        <h3 class="card-title">🚛 Yeni Araç Bilgileri</h3>
+                    </div>
+                    
+                    <form method="post">
+                        <div class="card-body">
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Plaka</label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text"><i class="fas fa-digital-tachograph"></i></span>
+                                            </div>
+                                            <input type="text" asp-for="Plaka" class="form-control" placeholder="Örn: 34 VR 123" style="text-transform:uppercase" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Marka / Model</label>
+                                        <input type="text" asp-for="MarkaModel" class="form-control" placeholder="Örn: Scania R500">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Araç Tipi</label>
+                                        <select asp-for="AracTipi" class="form-control custom-select">
+                                            <option value="Tır">Tır (Çekici)</option>
+                                            <option value="Kamyon">Kamyon</option>
+                                            <option value="Kamyonet">Kamyonet</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Kapasite (KG)</label>
+                                        <div class="input-group">
+                                            <input type="number" asp-for="KapasiteKG" class="form-control" placeholder="25000">
+                                            <div class="input-group-append">
+                                                <span class="input-group-text">KG</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Gereken Ehliyet Sınıfı</label>
+                                <select asp-for="GerekenEhliyet" class="form-control custom-select">
+                                    <option value="C">C Sınıfı (Kamyon)</option>
+                                    <option value="CE">CE Sınıfı (Tır)</option>
+                                    <option value="D">D Sınıfı (Otobüs)</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save"></i> Filoya Ekle
+                            </button>
+                            <a href="/Arac/Index" class="btn btn-default float-right">İptal</a>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

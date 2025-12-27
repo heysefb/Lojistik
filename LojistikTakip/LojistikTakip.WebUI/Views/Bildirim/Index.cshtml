@@ -1,0 +1,73 @@
+@model List<LojistikTakip.EntityLayer.Concrete.Bildirim>
+@{
+    ViewData["Title"] = "Bildirim Merkezi";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <h1>Tüm Bildirimler</h1>
+    </div>
+</section>
+
+<section class="content">
+    <div class="card">
+        <div class="card-header bg-primary">
+            <h3 class="card-title">Gelen Mesajlar ve Uyarılar</h3>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-striped projects">
+                <thead>
+                    <tr>
+                        <th style="width: 1%">ID</th>
+                        <th style="width: 10%">Tür</th>
+                        <th style="width: 20%">Başlık</th>
+                        <th>Açıklama</th>
+                        <th style="width: 10%">Tarih</th>
+                        <th style="width: 15%">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        // Eğer okunmadıysa arka planı biraz daha belirgin yapalım
+                        var satirRengi = item.OkunduMu ? "" : "background-color: #fff3cd;"; // Hafif sarı
+                        var yaziTipi = item.OkunduMu ? "" : "font-weight: bold;";
+
+                        <tr style="@satirRengi @yaziTipi">
+                            <td>@item.BildirimID</td>
+                            <td>
+                                @if(item.Tur == "Acil") 
+                                { <span class="badge badge-danger">ACİL</span> }
+                                else if(item.Tur == "Ariza") 
+                                { <span class="badge badge-warning">ARIZA</span> }
+                                else 
+                                { <span class="badge badge-info">BİLGİ</span> }
+                            </td>
+                            <td>@item.Baslik</td>
+                            <td>@item.Aciklama</td>
+                            <td>@item.Tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td class="project-actions text-right">
+                                
+                                @if(!item.OkunduMu)
+                                {
+                                    <a class="btn btn-success btn-sm" href="/Bildirim/OkunduIsaretle/@item.BildirimID">
+                                        <i class="fas fa-check"></i> Okundu
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-success"><i class="fas fa-check-double"></i> Okundu</span>
+                                }
+
+                                <a class="btn btn-danger btn-sm" href="/Bildirim/Sil/@item.BildirimID">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

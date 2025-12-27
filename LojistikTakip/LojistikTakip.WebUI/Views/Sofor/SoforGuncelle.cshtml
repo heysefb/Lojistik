@@ -1,0 +1,90 @@
+@model LojistikTakip.EntityLayer.Concrete.Sofor
+@{
+    ViewData["Title"] = "Şoför Güncelle";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Şoför Düzenle</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="/Sofor/Index">Şoförler</a></li>
+                    <li class="breadcrumb-item active">Düzenle</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                
+                <div class="card card-warning">
+                    <div class="card-header">
+                        <h3 class="card-title">Bilgileri Güncelle: @Model.Ad @Model.Soyad</h3>
+                    </div>
+                    
+                    <form method="post">
+                        <div class="card-body">
+                            
+                            <input type="hidden" asp-for="SoforID" />
+
+                            <div class="form-group">
+                                <label for="Ad">Adı</label>
+                                <input type="text" asp-for="Ad" class="form-control" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="Soyad">Soyadı</label>
+                                <input type="text" asp-for="Soyad" class="form-control" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Ehliyet Sınıfı</label>
+                                <select asp-for="EhliyetTipi" class="form-control custom-select">
+                                    <option value="B">B - Otomobil / Kamyonet</option>
+                                    <option value="C">C - Kamyon</option>
+                                    <option value="CE">CE - Tır / Çekici</option>
+                                    <option value="D">D - Otobüs</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+    <label>Zimmetlenecek Araç</label>
+    
+    <select asp-for="AracId" asp-items="ViewBag.Araclar" class="form-control custom-select">
+        <option value="" selected>-- Araç Yok (Boş Bırak) --</option>
+    </select>
+    
+    <small class="text-muted">Eğer aracı buradan seçmezseniz şoför "Araçsız" olarak kaydedilir.</small>
+</div>
+                            
+                            <div class="form-group">
+                                <label>Durum (Manuel Müdahale)</label>
+                                <div class="custom-control custom-switch">
+                                    <input type="checkbox" class="custom-control-input" id="musaitSwitch" asp-for="MusaitMi">
+                                    <label class="custom-control-label" for="musaitSwitch">Şoför Müsait</label>
+                                </div>
+                                <small class="text-muted">Şoförü manuel olarak "Seferde" veya "Müsait" durumuna çekebilirsiniz.</small>
+                            </div>
+
+                        </div>
+
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fas fa-sync-alt"></i> Güncelle
+                            </button>
+                            <a href="/Sofor/Index" class="btn btn-default float-right">Vazgeç</a>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,85 @@
+@model LojistikTakip.EntityLayer.Concrete.Musteri
+
+@{
+    ViewData["Title"] = "Yeni Müşteri Ekle";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Yeni Müşteri Ekle</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="/Musteri/Index">Müşteriler</a></li>
+                    <li class="breadcrumb-item active">Ekle</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                
+                @if (TempData["Hata"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible">
+                        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+                        <h5><i class="icon fas fa-ban"></i> Hata!</h5>
+                        @TempData["Hata"]
+                    </div>
+                }
+
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">Firma / Kişi Bilgileri</h3>
+                    </div>
+                    
+                    <form method="post">
+                        <div class="card-body">
+                            
+                            <div class="form-group">
+                                <label for="AdUnvan">Ünvan / Ad Soyad</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-building"></i></span>
+                                    </div>
+                                    <input type="text" asp-for="AdUnvan" class="form-control" placeholder="Örn: ABC Lojistik A.Ş." required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="Telefon">Telefon</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                                    </div>
+                                    <input type="text" asp-for="Telefon" class="form-control" placeholder="Örn: 0532 123 45 67">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="Adres">Adres</label>
+                                <textarea asp-for="Adres" class="form-control" rows="3" placeholder="Açık adres giriniz..."></textarea>
+                            </div>
+
+                        </div>
+
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Kaydet
+                            </button>
+                            <a href="/Musteri/Index" class="btn btn-secondary float-right">İptal</a>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

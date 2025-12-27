@@ -1,0 +1,200 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lojistik Takip | Sürücü Paneli</title>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/icheck-bootstrap/3.0.1/icheck-bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+
+  <style>
+      /* Mobilde butonların daha rahat basılması için ek ayar */
+      .btn-app-custom {
+          height: auto;
+          padding: 15px;
+          font-size: 16px;
+          margin: 0 0 10px 0;
+          width: 100%;
+          text-align: left;
+      }
+      .login-box { width: 90%; max-width: 450px; } /* Mobilde genişlik ayarı */
+  </style>
+</head>
+
+<body class="hold-transition login-page">
+
+<div class="login-box">
+  
+  <div class="login-logo">
+    <a href="#"><b>Lojistik</b>Takip Sürücü</a>
+  </div>
+
+  <div class="card card-outline card-primary">
+    <div class="card-header text-center">
+      <span class="h5">Operasyon Bildirim Ekranı</span>
+    </div>
+    
+    <div class="card-body">
+      <p class="login-box-msg">Lütfen güncel bilgileri giriniz.</p>
+
+        <div class="input-group mb-3">
+          <input type="text" id="txtPlaka" class="form-control form-control-lg" placeholder="Plaka (Örn: 34 AB 123)" style="text-transform:uppercase;">
+          <div class="input-group-append">
+            <div class="input-group-text">
+              <span class="fas fa-truck"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-group mb-3">
+          <input type="number" id="txtKm" class="form-control form-control-lg" placeholder="Güncel Kilometre">
+          <div class="input-group-append">
+            <div class="input-group-text">
+              <span class="fas fa-tachometer-alt"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+            <label class="text-muted font-weight-normal">Durum Bildirimi:</label>
+            <div class="btn-group btn-group-toggle w-100" data-toggle="buttons">
+                <label class="btn btn-outline-primary active">
+                    <input type="radio" name="durum" id="d_yolda" value="YOLDA" checked> 🚚 Yolda
+                </label>
+                <label class="btn btn-outline-success">
+                    <input type="radio" name="durum" id="d_yuk" value="YUK_ALINDI"> 📦 Yük Aldım
+                </label>
+                <label class="btn btn-outline-info">
+                    <input type="radio" name="durum" id="d_teslim" value="TESLIM_EDILDI"> 🏁 Teslim
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group mb-3">
+            <textarea id="txtMesaj" class="form-control" rows="2" placeholder="Varsa notunuz..."></textarea>
+        </div>
+
+        <div class="row">
+          <div class="col-12">
+            <button onclick="verileriGonder()" class="btn btn-primary btn-block btn-lg shadow-sm">
+                <i class="fas fa-paper-plane mr-2"></i> BİLDİRİM GÖNDER
+            </button>
+          </div>
+        </div>
+
+        <div class="social-auth-links text-center mt-3 mb-3">
+          <div class="dropdown-divider"></div>
+          <button onclick="acilDurum()" class="btn btn-block btn-danger">
+            <i class="fas fa-exclamation-circle mr-2"></i> ACİL DURUM BİLDİR
+          </button>
+        </div>
+        
+        <div id="bilgiKutusu" class="alert alert-light mt-3 text-center" style="display:none; font-weight:bold;"></div>
+
+    </div>
+    </div>
+  <div class="text-center mt-2 text-muted small">
+      Lojistik Takip Sistemi v1.0
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+
+<script>
+    function verileriGonder() {
+        var plaka = document.getElementById("txtPlaka").value.toUpperCase();
+        var km = document.getElementById("txtKm").value;
+        var mesaj = document.getElementById("txtMesaj").value;
+        var bilgi = document.getElementById("bilgiKutusu");
+        
+        // Radyo butonlarında 'active' olanı veya checked olanı bulalım
+        // Bootstrap toggle kullandığımız için checked property'si HTML'de güncellenmeyebilir, querySelector en garantisidir.
+        var seciliElement = document.querySelector('input[name="durum"]:checked');
+        var seciliDurum = seciliElement ? seciliElement.value : "YOLDA";
+
+        // 1. Doğrulama
+        if (plaka == "") {
+            alert("Lütfen PLAKA giriniz!");
+            return;
+        }
+        if (km == "" || km < 0) {
+            alert("Lütfen geçerli bir KM giriniz!");
+            return;
+        }
+
+        // Bilgi Kutusunu Hazırla (AdminLTE Alert sınıfları)
+        bilgi.style.display = "block";
+        bilgi.className = "alert alert-info mt-3 text-center";
+        bilgi.innerHTML = "<i class='fas fa-spinner fa-spin'></i> Konum alınıyor...";
+
+        // 2. Konum Alma
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function(position) {
+                
+                var enlem = position.coords.latitude;
+                var boylam = position.coords.longitude;
+
+                // 3. Veri Paketi
+                var veriPaketi = {
+                    Plaka: plaka,
+                    Enlem: String(enlem),
+                    Boylam: String(boylam),
+                    Mesaj: mesaj,
+                    GuncelKm: parseInt(km),
+                    IslemTuru: seciliDurum
+                };
+
+                console.log("Giden Veri:", veriPaketi);
+
+                // 4. API İsteği
+                fetch('/api/SoforApi/KonumGuncelle', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(veriPaketi)
+                })
+                .then(async response => {
+                    const gelenCevap = await response.text();
+                    
+                    if (response.ok) {
+                        bilgi.className = "alert alert-success mt-3 text-center";
+                        bilgi.innerHTML = "✅ " + gelenCevap;
+                        // Başarılı olursa 3 saniye sonra mesajı temizle
+                        setTimeout(() => { bilgi.style.display = 'none'; }, 5000);
+                    } else {
+                        bilgi.className = "alert alert-danger mt-3 text-center";
+                        bilgi.innerHTML = "❌ Hata: " + gelenCevap;
+                    }
+                })
+                .catch(err => {
+                    bilgi.className = "alert alert-danger mt-3 text-center";
+                    bilgi.innerHTML = "❌ Sunucu hatası!";
+                });
+
+            }, function(error) {
+                bilgi.className = "alert alert-warning mt-3 text-center";
+                bilgi.innerHTML = "⚠️ Konum izni verilmedi! Veri gönderilemedi.";
+            });
+        } else {
+            bilgi.innerHTML = "GPS Desteklenmiyor.";
+        }
+    }
+
+    function acilDurum() {
+         var neden = prompt("Acil durum sebebini yazınız:");
+         if(neden) {
+             document.getElementById("txtMesaj").value = "ACİL: " + neden;
+             verileriGonder();
+         }
+    }
+</script>
+
+</body>
+</html>

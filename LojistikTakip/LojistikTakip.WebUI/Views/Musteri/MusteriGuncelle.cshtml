@@ -1,0 +1,78 @@
+@model LojistikTakip.EntityLayer.Concrete.Musteri
+
+@{
+    ViewData["Title"] = "Müşteri Güncelle";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Müşteri Düzenle</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="/Musteri/Index">Müşteriler</a></li>
+                    <li class="breadcrumb-item active">Düzenle</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                
+                <div class="card card-warning">
+                    <div class="card-header">
+                        <h3 class="card-title">Düzenlenen: @Model.AdUnvan</h3>
+                    </div>
+                    
+                    <form method="post">
+                        <div class="card-body">
+                            
+                            <input type="hidden" asp-for="MusteriID" />
+
+                            <div class="form-group">
+                                <label>Ünvan / Ad Soyad</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-building"></i></span>
+                                    </div>
+                                    <input type="text" asp-for="AdUnvan" class="form-control" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Telefon</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                                    </div>
+                                    <input type="text" asp-for="Telefon" class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Adres</label>
+                                <textarea asp-for="Adres" class="form-control" rows="3"></textarea>
+                            </div>
+
+                        </div>
+
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fas fa-sync-alt"></i> Güncelle
+                            </button>
+                            <a href="/Musteri/Index" class="btn btn-default float-right">Vazgeç</a>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

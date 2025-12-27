@@ -1,0 +1,6 @@
+bin/
+obj/
+.vscode/
+*.db
+*.log
+appsettings.Development.json

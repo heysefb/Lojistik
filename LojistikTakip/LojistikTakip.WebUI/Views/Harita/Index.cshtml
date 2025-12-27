@@ -1,0 +1,66 @@
+@model List<LojistikTakip.EntityLayer.Concrete.Arac>
+
+@{
+    ViewData["Title"] = "Canlı Harita";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<section class="content-header">
+    <div class="container-fluid">
+        <h1>Araç Canlı Takip</h1>
+    </div>
+</section>
+
+<section class="content">
+    <div class="card">
+        <div class="card-body">
+            <div id="map" style="height: 500px; width: 100%;"></div>
+        </div>
+    </div>
+</section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        
+        var map = L.map('map').setView([41.0082, 28.9784], 10);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        @foreach (var item in Model)
+        {
+            // C# Tarafında Temizlik (Server-Side Cleaning)
+            // Eğer veri null ise boş string yap, değilse temizle
+            if(!string.IsNullOrEmpty(item.Enlem) && !string.IsNullOrEmpty(item.Boylam))
+            {
+                // 1. Satır başlarını (\n, \r) ve boşlukları temizle
+                // 2. Virgülleri noktaya çevir
+                string temizEnlem = item.Enlem.Replace("\n", "").Replace("\r", "").Replace(" ", "").Replace(",", ".");
+                string temizBoylam = item.Boylam.Replace("\n", "").Replace("\r", "").Replace(" ", "").Replace(",", ".");
+
+                <text>
+                    // JavaScript'e tertemiz veri veriyoruz
+                    // Tırnak işareti kullanmıyoruz, direkt sayı olarak basıyoruz
+                    try {
+                        var lat = @temizEnlem; 
+                        var lng = @temizBoylam;
+
+                        // Eğer sayı geçerliyse haritaya koy
+                        if (typeof lat === 'number' && typeof lng === 'number') {
+                            L.marker([lat, lng]).addTo(map)
+                                .bindPopup("<b>Plaka:</b> @item.Plaka");
+                        }
+                    } catch (err) {
+                        console.log("Hatalı veri atlandı.");
+                    }
+                </text>
+            }
+        }
+    });
+</script>

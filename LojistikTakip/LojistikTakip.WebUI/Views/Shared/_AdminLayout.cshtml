@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lojistik Takip | Admin Paneli</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <link rel="stylesheet" href="~/plugins/fontawesome-free/css/all.min.css">
+  <link rel="stylesheet" href="~/dist/css/adminlte.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="hold-transition sidebar-mini">
+<div class="wrapper">
+
+  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+      </li>
+      <li class="nav-item d-none d-sm-inline-block">
+        <a href="/Home" class="nav-link">Ana Sayfa</a>
+      </li>
+    </ul>
+
+    <ul class="navbar-nav ml-auto">
+      
+      <li class="nav-item dropdown">
+    @await Component.InvokeAsync("Bildirimler")
+</li>
+      <li class="nav-item">
+        <a class="nav-link" data-widget="fullscreen" href="#" role="button">
+          <i class="fas fa-expand-arrows-alt"></i>
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <a href="#" class="brand-link">
+      <span class="brand-text font-weight-light pl-3">🚛 <b>Lojistik</b>Takip</span>
+    </a>
+
+    <div class="sidebar">
+      <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+        <div class="image">
+           <img src="~/dist/img/user2-160x160.jpg" class="img-circle elevation-2" alt="User Image">
+        </div>
+        <div class="info">
+          <a href="/Profil/Index" class="d-block">
+             @(User.Identity.IsAuthenticated ? User.Identity.Name : "Misafir")
+          </a>
+        </div>
+      </div>
+
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          <li class="nav-item">
+            <a href="/Tasima/Index" class="nav-link">
+              <i class="nav-icon fas fa-truck"></i>
+              <p>Yük İşlemleri</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="/Musteri/Index" class="nav-link">
+              <i class="nav-icon fas fa-users"></i>
+              <p>Müşteriler</p>
+            </a>
+          </li>
+           <li class="nav-item">
+            <a href="/Sofor/Index" class="nav-link">
+              <i class="nav-icon fas fa-id-card"></i>
+              <p>Şoförler</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="/Arac/Index" class="nav-link">
+              <i class="nav-icon fas fa-bus"></i>
+              <p>Araçlar</p>
+            </a>
+          </li>
+          <li class="nav-item mt-3"> 
+            <a href="/Login/CikisYap" class="nav-link bg-danger">
+                <i class="nav-icon fas fa-sign-out-alt"></i>
+                <p>Güvenli Çıkış</p>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="content-wrapper">
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1 class="m-0">@ViewData["Title"]</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="container-fluid">
+        @RenderBody()
+      </div>
+    </div>
+  </div>
+
+  <footer class="main-footer">
+    <div class="float-right d-none d-sm-inline">
+      Lojistik Takip V1.0
+    </div>
+    <strong>Copyright &copy; 2025 <a href="#">SefaSoftware</a>.</strong> Tüm hakları saklıdır.
+  </footer>
+</div>
+
+<script src="~/plugins/jquery/jquery.min.js"></script>
+<script src="~/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="~/dist/js/adminlte.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    // 1. Bildirim Güncelleme Fonksiyonu
+    function bildirimSayisiniGuncelle(sayi) {
+        var rozet = document.getElementById("zil-sayisi");
+        
+        if (rozet) { 
+            if (sayi > 0) {
+                rozet.innerText = sayi;         
+                rozet.style.display = "inline-block"; 
+                // Basit bir animasyon efekti (isteğe bağlı)
+                rozet.classList.remove('animate__pulse');
+                void rozet.offsetWidth; // reflow trigger
+                rozet.classList.add('animate__animated', 'animate__pulse');
+            } else {
+                rozet.innerText = "";           
+                rozet.style.display = "none";   
+            }
+        } else {
+            console.warn("Zil elementi bulunamadı!");
+        }
+    }
+
+    // 2. Sayfa Yüklendiğinde
+    $(document).ready(function() {
+        console.log("Layout yüklendi.");
+        
+        // TEST: Eğer haritadaki kod henüz çalışmıyorsa bunu açıp deneme yapabilirsin:
+        // bildirimSayisiniGuncelle(3); 
+    });
+</script>
+
+@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

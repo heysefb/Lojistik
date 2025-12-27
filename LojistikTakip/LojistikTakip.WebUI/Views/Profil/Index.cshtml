@@ -1,0 +1,65 @@
+@model LojistikTakip.EntityLayer.Concrete.Admin
+@{
+    ViewData["Title"] = "Profil Ayarları";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Profilimi Düzenle</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">Kullanıcı Bilgileri</h3>
+                    </div>
+                    
+                    <form method="post">
+                        <div class="card-body">
+                            <input type="hidden" name="AdminID" value="@Model.AdminID" />
+
+                            <div class="form-group">
+                                <label>Ad Soyad</label>
+                                <input type="text" class="form-control" name="AdSoyad" value="@Model.AdSoyad">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Kullanıcı Adı</label>
+                                <input type="text" class="form-control" name="KullaniciAdi" value="@Model.KullaniciAdi" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Yeni Şifre</label>
+                                <input type="text" class="form-control" name="Sifre" value="@Model.Sifre" required>
+                                <small class="text-muted">Güvenliğiniz için zor bir şifre belirleyin.</small>
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary">Güncelle</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="callout callout-info">
+                    <h5><i class="fas fa-info"></i> Bilgilendirme:</h5>
+                    <p>
+                        Kullanıcı adınızı veya şifrenizi değiştirdiğinizde, güvenlik gereği sistemden çıkış yapılacak ve tekrar giriş yapmanız istenecektir.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

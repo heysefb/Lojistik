@@ -1,0 +1,129 @@
+@using LojistikTakip.EntityLayer.Concrete
+@model List<Tasima>
+
+@{
+    ViewData["Title"] = "Taşıma İşlemleri";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card card-primary card-outline">
+    
+    <div class="card-header">
+        <h3 class="card-title">
+            <i class="fas fa-shipping-fast mr-1"></i>
+            Yük ve Sevkiyat Listesi
+        </h3>
+        <div class="card-tools">
+            <a href="/Tasima/TasimaEkle/" class="btn btn-primary btn-sm">
+                <i class="fas fa-plus"></i> Yeni Yük Ekle
+            </a>
+        </div>
+
+    <div class="mb-3 text-right">
+    <a href="/Tasima/ExcelExport" class="btn btn-success">
+        <i class="fas fa-file-excel"></i> Excel İndir
+    </a>
+</div>
+    </div>
+
+    <div class="card-body p-0">
+        <table class="table table-striped projects">
+            <thead>
+                <tr>
+                    <th style="width: 1%">#</th>
+                    <th style="width: 20%">Yük Tanımı</th>
+                    <th style="width: 20%">Müşteri</th>
+                    <th>Güzergah</th>
+                    <th>Şoför & Plaka</th>
+                    <th>Masraf</th>
+                    <th>Net Kâr</th>
+                    <th class="text-center">Durum</th>
+                    <th style="width: 20%">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.TasimaID</td>
+                        <td>
+                            <a>@item.YukTanim</a>
+                            <br/>
+                            <small>@item.Agirlik Kg - @item.Fiyat.ToString("C2")</small>
+                        </td>
+                        <td>
+                             @if(item.Musteri != null)
+                            {
+                                <ul class="list-inline">
+                                    <li class="list-inline-item">
+                                        <img alt="Avatar" class="table-avatar" src="~/dist/img/avatar.png" title="@item.Musteri.AdUnvan">
+                                        <small>@item.Musteri.AdUnvan</small>
+                                    </li>
+                                </ul>
+                            }
+                        </td>
+                        <td>
+                            <small class="badge badge-light">@item.BaslangicNoktasi</small> 
+                            <i class="fas fa-arrow-right text-muted mx-1" style="font-size:10px;"></i> 
+                            <small class="badge badge-light">@item.BitisNoktasi</small>
+                            <br/>
+                            <small><i class="far fa-clock"></i> @item.Tarih.ToString("dd.MM.yyyy")</small>
+                        </td>
+                        <td>
+                            @if (item.Sofor != null)
+                            {
+                                <div>@item.Sofor.Ad @item.Sofor.Soyad</div>
+                                @if (item.Sofor.Arac != null)
+                                {
+                                    <span class="badge badge-info">@item.Sofor.Arac.Plaka</span>
+                                }
+                            }
+                            else
+                            {
+                                <span class="badge badge-secondary">Atanmadı</span>
+                            }
+                        </td>
+                        <td>@item.Masraflar.ToString("C2")</td>
+
+                            @{
+                                decimal kar = item.Fiyat - item.Masraflar;
+                                string renk = kar >= 0 ? "text-success" : "text-danger"; // Kârsa yeşil, zararsa kırmızı yazar
+                            }
+                            <td class="font-weight-bold @renk">
+                                @kar.ToString("C2")
+                            </td>
+                        <td class="text-center">
+                            @if(item.IslemDurumu == "Teslim Edildi")
+                            {
+                                <span class="badge badge-success">@item.IslemDurumu</span>
+                            }
+                            else if(item.IslemDurumu == "Yolda")
+                            {
+                                <span class="badge badge-warning">@item.IslemDurumu</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-secondary">@item.IslemDurumu</span>
+                            }
+                        </td>
+                        <td class="project-actions text-right">
+                            <a class="btn btn-info btn-sm" asp-controller="Tasima" asp-action="TasimaGuncelle" asp-route-id="@item.TasimaID">
+                                <i class="fas fa-pencil-alt"></i> Düzenle
+                            </a>
+                            <a class="btn btn-danger btn-sm" href="/Tasima/Sil/@item.TasimaID">
+                                <i class="fas fa-trash"></i> Sil
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        
+        @if (Model.Count == 0)
+        {
+            <div class="alert alert-warning m-3">
+                <i class="icon fas fa-exclamation-triangle"></i> Henüz sistemde kayıtlı bir yük bulunmamaktadır.
+            </div>
+        }
+    </div>
+</div>

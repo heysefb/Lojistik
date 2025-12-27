@@ -1,0 +1,78 @@
+@model LojistikTakip.EntityLayer.Concrete.Sofor
+@{
+    ViewData["Title"] = "Yeni Şoför Ekle";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Yeni Şoför Ekle</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="/Sofor/Index">Şoförler</a></li>
+                    <li class="breadcrumb-item active">Ekle</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                
+                @if (TempData["Hata"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible">
+                        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+                        <h5><i class="icon fas fa-ban"></i> Hata!</h5>
+                        @TempData["Hata"]
+                    </div>
+                }
+
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">Şoför Bilgileri</h3>
+                    </div>
+                    
+                    <form method="post">
+                        <div class="card-body">
+                            
+                            <div class="form-group">
+                                <label for="Ad">Adı</label>
+                                <input type="text" asp-for="Ad" class="form-control" placeholder="Örn: Ahmet" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="Soyad">Soyadı</label>
+                                <input type="text" asp-for="Soyad" class="form-control" placeholder="Örn: Yılmaz" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Ehliyet Sınıfı</label>
+                                <select asp-for="EhliyetTipi" class="form-control custom-select">
+                                    <option value="" disabled selected>Ehliyet Tipi Seçiniz</option>
+                                    <option value="B">B - Otomobil / Kamyonet (Doblo vs.)</option>
+                                    <option value="C">C - Kamyon</option>
+                                    <option value="CE">CE - Tır / Çekici (Römorklu)</option>
+                                    <option value="D">D - Otobüs (Personel Taşıma)</option>
+                                </select>
+                            </div>
+                            
+                            </div>
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Kaydet
+                            </button>
+                            <a href="/Sofor/Index" class="btn btn-secondary float-right">İptal</a>
+                        </div>
+                    </form>
+                </div>
+                </div>
+        </div>
+    </div>
+</section>

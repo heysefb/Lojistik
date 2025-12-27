@@ -1,0 +1,212 @@
+﻿@using LojistikTakip.EntityLayer.Concrete
+@using System.Globalization
+@model List<Arac>
+
+@{
+    ViewData["Title"] = "Kontrol Paneli";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+
+<audio id="alarmSes" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+
+<section class="content mt-3">
+    <div class="container-fluid">
+        
+        <div class="row">
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-info">
+                    <div class="inner">
+                        <h3>@(ViewBag.ToplamArac ?? 0)</h3>
+                        <p>Filodaki Araç</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-truck"></i></div>
+                    <a href="/Arac/Index" class="small-box-footer">Listeye Git <i class="fas fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-success">
+                    <div class="inner">
+                        <h3>@(ViewBag.ToplamSofor ?? 0)</h3>
+                        <p>Toplam Şoför</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-user-nurse"></i></div>
+                    <a href="/Sofor/Index" class="small-box-footer">Listeye Git <i class="fas fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-warning">
+                    <div class="inner">
+                        <h3>@(ViewBag.ToplamMusteri ?? 0)</h3>
+                        <p>Kayıtlı Müşteri</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-users"></i></div>
+                     <a href="/Musteri/Index" class="small-box-footer">Listeye Git <i class="fas fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-danger">
+                    <div class="inner">
+                        <h3>@(ViewBag.MusaitSofor ?? 0)</h3>
+                        <p>Müsait Şoför</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-clock"></i></div>
+                    <a href="/Sofor/Index?filtre=Musait" class="small-box-footer">Detay Gör <i class="fas fa-arrow-circle-right"></i></a>                
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-primary">
+                    <div class="inner">
+                        <h3>@(ViewBag.ToplamTasima ?? 0)</h3>
+                        <p>Toplam Sefer</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-boxes"></i></div>
+                    <a href="/Tasima/Index" class="small-box-footer">Detaylar <i class="fas fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-danger">
+                    <div class="inner">
+                        <h3>@(ViewBag.YoldakiYuk ?? 0)</h3>
+                        <p>Yoldaki Yük</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-shipping-fast"></i></div>
+                    <a href="/Tasima/Index?filtre=Yolda" class="small-box-footer">Konum Gör <i class="fas fa-arrow-circle-right"></i></a>                
+                </div>
+            </div>
+            
+            <div class="col-lg-6 col-12">
+                <div class="small-box bg-secondary">
+                    <div class="inner">
+                        <h3>@(ViewBag.Ciro != null ? Convert.ToDouble(ViewBag.Ciro).ToString("N0") : "0") ₺</h3>
+                        <p>Toplam Ciro</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-lira-sign"></i></div>
+                    <a href="#" class="small-box-footer">Hesaplar <i class="fas fa-arrow-circle-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-2">
+            <div class="col-md-12">
+                <div class="card card-primary card-outline">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-map-marked-alt mr-1"></i> Canlı Araç Takip & Durum Haritası</h3>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="map" style="height: 450px; width: 100%; background-color: #e9ecef;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-3 mb-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header border-0">
+                        <h3 class="card-title">🚀 Hızlı İşlemler</h3>
+                    </div>
+                    <div class="card-body text-center">
+                        <p class="text-muted">Sisteme hızlı kayıt eklemek için aşağıdaki butonları kullanabilirsiniz.</p>
+                        
+                        <a href="/Tasima/TasimaEkle" class="btn btn-app bg-danger"><i class="fas fa-truck-loading"></i> Yeni Yük Ver</a>
+                        <a href="/Arac/YeniAracEkle" class="btn btn-app bg-info"><i class="fas fa-truck-moving"></i> Araç Ekle</a>
+                        <a href="/Sofor/SoforEkle" class="btn btn-app bg-success"><i class="fas fa-user-plus"></i> Şoför Ekle</a>
+                        <a href="/Musteri/MusteriEkle" class="btn btn-app bg-warning"><i class="fas fa-users"></i> Müşteri Ekle</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+
+<script>
+    // 1. ÖNCE VERİLERİ TEMİZ BİR ŞEKİLDE HAZIRLAYALIM (Veri Paketleme)
+    // Bu yöntem tırnak işaretleri yüzünden haritanın bozulmasını engeller.
+    var aracListesi = [
+        @if (Model != null)
+        {
+            foreach (var item in Model)
+            {
+                if(!string.IsNullOrEmpty(item.Enlem) && !string.IsNullOrEmpty(item.Boylam))
+                {
+                    <text>
+                    {
+                        plaka: '@item.Plaka',
+                        // Virgülleri noktaya çevirip sayı olduğundan emin oluyoruz
+                        enlem: @item.Enlem.Replace(",", "."),
+                        boylam: @item.Boylam.Replace(",", "."),
+                        // Tırnak hatalarını önlemek için Raw kullandık
+                        durum: '@Html.Raw(item.Durum ?? "Normal")',
+                        mesaj: '@Html.Raw((item.SonMesaj ?? "").Replace("'", "").Replace("\n", ""))' 
+                    },
+                    </text>
+                }
+            }
+        }
+    ];
+
+    // 2. HARİTAYI BAŞLAT
+    var map = L.map('map').setView([39.9334, 32.8597], 6);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: 'OpenStreetMap'
+    }).addTo(map);
+
+    // Gri Ekran Sorununu Çözen Sihirli Kod (Haritayı Yeniden Boya)
+    setTimeout(function(){ map.invalidateSize(); }, 500);
+
+    // 3. LİSTEYİ DÖNGÜYE AL VE PİNLERİ EKLE
+    aracListesi.forEach(function(arac) {
+        
+        var iconRengi = 'blue'; // Varsayılan Mavi
+
+        // Renk Kararı
+        if (arac.durum.includes("Arıza") || arac.durum.includes("Kritik") || arac.durum.includes("Arzıa")) {
+            iconRengi = 'red';
+        } else if (arac.durum.includes("Kaza")) {
+            iconRengi = 'orange';
+        }
+
+        // İkonu Oluştur
+        var renkliIcon = new L.Icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-' + iconRengi + '.png',
+            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41]
+        });
+
+        // Haritaya Ekle
+        L.marker([arac.enlem, arac.boylam], {icon: renkliIcon})
+            .addTo(map)
+            .bindPopup("<b>" + arac.plaka + "</b><br>" + arac.durum + "<br><hr>" + arac.mesaj);
+
+        // Kırmızıysa Ses Çal
+        if (iconRengi === 'red') {
+            var audio = document.getElementById("alarmSes");
+            if(audio) { 
+                // Play hatasını yutuyoruz ki kod durmasın
+                audio.play().catch(e => console.log("Ses çalma izni bekleniyor.")); 
+            }
+        }
+    });
+
+    // 4. SAYFAYI 10 SANİYEDE BİR YENİLE
+    setTimeout(function(){
+       window.location.reload(1);
+    }, 10000);
+
+</script>

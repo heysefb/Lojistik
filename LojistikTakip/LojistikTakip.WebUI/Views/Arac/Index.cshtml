@@ -1,0 +1,137 @@
+@model List<LojistikTakip.EntityLayer.Concrete.Arac>
+
+@{
+    ViewData["Title"] = "Araç İşlemleri";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Garaj / Araçlar</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="/Home/Index">Ana Sayfa</a></li>
+                    <li class="breadcrumb-item active">Araç Listesi</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                
+                <div class="card card-outline card-success">
+                    <div class="card-header">
+                        <h3 class="card-title">Garajdaki Araç Listesi</h3>
+                        <div class="card-tools">
+                            <a href="/Arac/YeniAracEkle" class="btn btn-sm btn-success">
+                                <i class="fas fa-truck-moving"></i> Yeni Araç Ekle
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body table-responsive p-0">
+                        <table class="table table-hover text-nowrap">
+                            <thead>
+                                <tr>
+                                    <th style="width: 10px">#</th>
+                                    <th>Plaka</th>
+                                    <th>Durum</th>
+                                    <th>Son Mesaj</th>
+                                    <th>Marka / Model</th>
+                                    <th>Tip</th>
+                                    <th>Kapasite</th>
+                                    <th>Gereken Ehliyet</th>
+                                    <th style="width: 15%">İşlemler</th>
+                                </tr>
+                            </thead>
+                             <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@item.AracId</td>
+                                        
+                                        <td>
+                                            <span class="badge bg-dark" style="font-size: 1rem;">@item.Plaka</span>
+                                        </td>
+
+                                        <td>
+                                            @{
+                                                // 1. Veriyi temizle
+                                                string hamVeri = item.Durum ?? ""; 
+                                                string temizDurum = hamVeri.Trim();
+                                                if (temizDurum == "0") { temizDurum = ""; }
+                                            }
+
+                                            @if (!string.IsNullOrEmpty(temizDurum) && (
+                                                temizDurum.Contains("Arıza") || 
+                                                temizDurum.Contains("Ariza") || 
+                                                temizDurum.Contains("Arzıa") // Hatalı yazımı da kapsadık
+                                            ))
+                                            {
+                                                <span class="badge badge-danger" style="font-size: 0.9rem;">ARIZA</span>
+                                            }
+                                            else if (!string.IsNullOrEmpty(temizDurum) && (temizDurum.Contains("Kritik") || temizDurum.Contains("Motor")))
+                                            {
+                                                <span class="badge badge-danger" style="font-size: 0.9rem;">KRİTİK</span>
+                                            }
+                                            else if (!string.IsNullOrEmpty(temizDurum) && temizDurum.Contains("Kaza"))
+                                            {
+                                                 <span class="badge badge-warning" style="font-size: 0.9rem;">KAZA</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-success">Normal</span>
+                                            }
+                                        </td>
+                                        <td>@item.SonMesaj</td>
+                                        
+                                        <td>@item.MarkaModel</td>
+                                        <td>@item.AracTipi</td>
+                                        <td>
+                                            <i class="fas fa-weight-hanging text-muted"></i> 
+                                            @item.KapasiteKG <small>Kg</small>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-warning text-dark">@item.GerekenEhliyet</span>
+                                        </td>
+                                        
+                                        <td>
+                                            <a asp-action="Guncelle" asp-route-id="@item.AracId" class="btn btn-sm btn-info">
+                                                <i class="fas fa-pencil-alt"></i> 
+                                            </a>
+
+                                            <a asp-action="Sil" asp-route-id="@item.AracId" class="btn btn-sm btn-danger" 
+                                               onclick="return confirm('@item.Plaka plakalı aracı silmek istediğinize emin misiniz?');">
+                                                <i class="fas fa-trash"></i> 
+                                            </a>
+
+                                            @if (!string.IsNullOrEmpty(temizDurum) && (
+                                                temizDurum.Contains("Arıza") || 
+                                                temizDurum.Contains("Ariza") || 
+                                                temizDurum.Contains("Arzıa") || 
+                                                temizDurum.Contains("Kritik") ||
+                                                temizDurum.Contains("Kaza")
+                                            ))
+                                            {
+                                                <a href="/Arac/DurumuSifirla/@item.AracId" class="btn btn-warning btn-sm" style="color: black; font-weight:bold; margin-left:5px;">
+                                                    <i class="fas fa-tools"></i> Çözüldü
+                                                </a>
+                                            }
+                                            </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+</section>

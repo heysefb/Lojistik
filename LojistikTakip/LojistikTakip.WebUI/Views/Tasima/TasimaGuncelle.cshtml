@@ -1,0 +1,152 @@
+@model LojistikTakip.EntityLayer.Concrete.Tasima
+@{
+    ViewData["Title"] = "Yük Düzenle";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        
+        <div class="card card-warning">
+            
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="fas fa-edit mr-1"></i> Yük Bilgilerini Düzenle
+                </h3>
+            </div>
+            
+            <form method="post">
+                <input type="hidden" asp-for="TasimaID" />
+
+                <div class="card-body">
+                    
+                    <div class="callout callout-warning">
+                        <h5><i class="fas fa-info-circle"></i> Yükün Son Durumu</h5>
+                        <p>Yükün güncel durumunu buradan değiştirebilirsiniz.</p>
+                        
+                        <div class="form-group">
+                            <select asp-for="IslemDurumu" asp-items="@ViewBag.Durumlar" class="form-control custom-select bg-warning text-dark font-weight-bold">
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Yük Tanımı</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-tag"></i></span>
+                                    </div>
+                                    <input type="text" asp-for="YukTanim" class="form-control" required />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Ağırlık (KG)</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-weight-hanging"></i></span>
+                                    </div>
+                                    <input type="number" asp-for="Agirlik" class="form-control" required />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Çıkış Noktası</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span>
+                                    </div>
+                                    <input type="text" asp-for="BaslangicNoktasi" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Varış Noktası</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-flag-checkered"></i></span>
+                                    </div>
+                                    <input type="text" asp-for="BitisNoktasi" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                         <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Fiyat (₺)</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"></span>
+                                    </div>
+                                    <input type="text" asp-for="Fiyat" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                         <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Toplam Masraf (Yakıt, Şoför vb.)</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">₺</span>
+                                    </div>
+                                    <input type="text" asp-for="Masraflar" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+                         <div class="col-md-6">
+                             <div class="form-group">
+                                <label>Tarih</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+                                    </div>
+                                    <input type="text" asp-for="Tarih" class="form-control" value="@Model.Tarih.ToString("dd.MM.yyyy HH:mm")" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Müşteri</label>
+                                <select asp-for="MusteriID" asp-items="@ViewBag.Musteriler" class="form-control custom-select"></select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Şoför</label>
+                                <select asp-for="SoforID" asp-items="@ViewBag.Soforler" class="form-control custom-select">
+                                    <option value="">-- Şoför Yok --</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="card-footer">
+                    <button type="submit" class="btn btn-warning w-100 font-weight-bold">
+                        <i class="fas fa-save"></i> Değişiklikleri Kaydet
+                    </button>
+                    <a href="/Tasima/Index" class="btn btn-default mt-2 w-100">
+                        Vazgeç
+                    </a>
+                </div>
+            </form>
+        </div>
+        </div>
+</div>

@@ -1,0 +1,94 @@
+@model List<LojistikTakip.EntityLayer.Concrete.Musteri>
+
+@{
+    ViewData["Title"] = "Müşteri İşlemleri";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Müşteriler</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="/Home/Index">Ana Sayfa</a></li>
+                    <li class="breadcrumb-item active">Müşteri Listesi</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                
+                <div class="card card-outline card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">Kayıtlı Müşteri Listesi</h3>
+                        <div class="card-tools">
+                            <a href="/Musteri/MusteriEkle" class="btn btn-sm btn-primary">
+                                <i class="fas fa-user-plus"></i> Yeni Müşteri Ekle
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body table-responsive p-0">
+                        <table class="table table-hover text-nowrap">
+                            <thead>
+                                <tr>
+                                    <th style="width: 10px">#</th>
+                                    <th>Ünvan / Ad Soyad</th>
+                                    <th>Telefon</th>
+                                    <th>Adres</th>
+                                    <th style="width: 15%">İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@item.MusteriID</td>
+                                        
+                                        <td>
+                                            <span class="fw-bold text-primary">@item.AdUnvan</span>
+                                        </td>
+                                        
+                                        <td>
+                                            <i class="fas fa-phone-alt text-muted text-sm"></i> @item.Telefon
+                                        </td>
+                                        
+                                        <td title="@item.Adres">
+                                            @if(!string.IsNullOrEmpty(item.Adres) && item.Adres.Length > 30)
+                                            {
+                                                @item.Adres.Substring(0, 30) <span class="text-muted">...</span>
+                                            }
+                                            else
+                                            {
+                                                @item.Adres
+                                            }
+                                        </td>
+                                        
+                                        <td>
+                                            <a asp-action="MusteriGuncelle" asp-route-id="@item.MusteriID" class="btn btn-sm btn-info">
+                                                <i class="fas fa-pencil-alt"></i> 
+                                            </a>
+
+                                            <a asp-action="MusteriSil" asp-route-id="@item.MusteriID" class="btn btn-sm btn-danger" 
+                                               onclick="return confirm('@item.AdUnvan adlı müşteriyi silmek istediğinize emin misiniz?');">
+                                                <i class="fas fa-trash"></i> 
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+</section>

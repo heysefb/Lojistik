@@ -1,0 +1,115 @@
+@model LojistikTakip.EntityLayer.Concrete.Arac
+
+@{
+    ViewData["Title"] = "Araç Güncelle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Araç Bilgilerini Düzenle</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="/Arac/Index">Araçlar</a></li>
+                    <li class="breadcrumb-item active">Düzenle</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                
+                <div class="card card-warning">
+                    <div class="card-header">
+                        <h3 class="card-title">Düzenlenen Araç: @Model.Plaka</h3>
+                    </div>
+                    
+                    <form method="post">
+                        <div class="card-body">
+                            
+                            <input type="hidden" asp-for="AracId" />
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Plaka</label>
+                                        <input type="text" asp-for="Plaka" class="form-control" style="text-transform:uppercase" required>
+                                    </div>
+                                    <div class="form-group">
+        <label>Araç Durumu (Normal, Arıza, Kritik)</label>
+        @Html.TextBoxFor(x => x.Durum, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Son Şoför Mesajı</label>
+        @Html.TextAreaFor(x => x.SonMesaj, new { @class = "form-control", rows="3" })
+    </div>
+
+                        </div>
+
+                                    <div class="form-group">
+                                        <label>Marka / Model</label>
+                                        <input type="text" asp-for="MarkaModel" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Araç Tipi</label>
+                                        <select asp-for="AracTipi" class="form-control custom-select">
+                                            <option value="Tır">Tır (Çekici)</option>
+                                            <option value="Kamyon">Kamyon</option>
+                                            <option value="Kamyonet">Kamyonet</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Kapasite (KG)</label>
+                                        <div class="input-group">
+                                            <input type="number" asp-for="KapasiteKG" class="form-control">
+                                            <div class="input-group-append">
+                                                <span class="input-group-text">KG</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+    <label>Enlem (Latitude)</label>
+    <input type="text" name="Enlem" class="form-control" placeholder="Örn: 41.0082" />
+</div>
+<div class="form-group">
+    <label>Boylam (Longitude)</label>
+    <input type="text" name="Boylam" class="form-control" placeholder="Örn: 28.9784" />
+</div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Gereken Ehliyet Sınıfı</label>
+                                <select asp-for="GerekenEhliyet" class="form-control custom-select">
+                                    <option value="C">C Sınıfı (Kamyon)</option>
+                                    <option value="CE">CE Sınıfı (Tır)</option>
+                                    <option value="D">D Sınıfı (Otobüs)</option>
+                                </select>
+                            </div>
+                            
+
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fas fa-sync-alt"></i> Bilgileri Güncelle
+                            </button>
+                            <a href="/Arac/Index" class="btn btn-default float-right">Vazgeç</a>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
